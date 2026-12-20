@@ -10,6 +10,36 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <style>
+    /* NOVA SEÇÃO DE LOUNGES — identidade visual original preservada */
+    .lounges-section{padding:78px 0;background:#050505;border-top:1px solid rgba(255,255,255,.12)}
+    .lounges-section h2{margin-bottom:14px;color:#fff;font-family:"Barlow Condensed",sans-serif;font-size:clamp(32px,5vw,54px);font-weight:900;line-height:1.05}
+    .lounges-section h2 span,.lounge-price{color:#ed172e}
+    .lounge-intro{max-width:700px;margin:0 0 30px;color:#aaa;font-size:13px;line-height:1.8}
+    .lounge-layout{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:start}
+    .lounge-choices,.lounge-summary{border:1px solid rgba(255,255,255,.14);padding:24px;background:#000}
+    .lounge-field-title{display:block;margin:0 0 13px;color:#fff;font-size:11px;font-weight:900;letter-spacing:1.5px}
+    .lounge-numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:26px}
+    .lounge-option{position:relative}
+    .lounge-option input,.drink-option input{position:absolute;opacity:0;pointer-events:none}
+    .lounge-option label{min-height:64px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.2);color:#fff;font-size:13px;font-weight:900;cursor:pointer;transition:.2s}
+    .lounge-option input:checked+label{border-color:#ed172e;background:rgba(229,9,32,.13);color:#ff3348}
+    .drink-options{display:grid;gap:10px}
+    .drink-option label{display:flex;align-items:center;gap:12px;padding:15px;border:1px solid rgba(255,255,255,.16);color:#eee;font-size:12px;font-weight:800;cursor:pointer;transition:.2s}
+    .drink-option input:checked+label{border-color:#ed172e;background:rgba(229,9,32,.1)}
+    .drink-option label:before{content:"";width:15px;height:15px;flex:0 0 15px;border:1px solid #888;border-radius:50%}
+    .drink-option input:checked+label:before{border:5px solid #ed172e}
+    .lounge-includes{margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.13);color:#aaa;font-size:12px;line-height:1.9}
+    .lounge-includes strong{color:#fff}
+    .lounge-summary{height:fit-content}
+    .lounge-summary .order-label{display:block;margin-bottom:18px;color:#ed172e;font-size:10px;font-weight:900;letter-spacing:2px}
+    .lounge-summary-line{display:flex;justify-content:space-between;gap:15px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.1);color:#aaa;font-size:12px}
+    .lounge-summary-line strong{color:#fff;text-align:right}
+    .lounge-price{display:block;margin:20px 0;font-size:30px;font-weight:900}
+    .lounge-reserve{width:100%;border:0}
+    .lounge-note{margin-top:14px;color:#888;font-size:10px;line-height:1.7}
+    @media(max-width:700px){.lounges-section{padding:60px 0}.lounge-layout{grid-template-columns:1fr}.lounge-choices,.lounge-summary{padding:19px}.lounge-numbers{gap:7px}.lounge-option label{min-height:58px;font-size:11px}}
+  </style>
 </head>
 <body>
   <div class="noise" aria-hidden="true"></div>
@@ -17,17 +47,10 @@
     <a class="brand-mini" href="#inicio" aria-label="MARRA início">M<span>.</span></a>
     <a class="top-link" href="#ingressos">GARANTA SEU INGRESSO <span>↗</span></a>
   </header>
-
   <main>
     <section class="hero" id="inicio" aria-label="MARRA 2ª edição">
       <div class="hero-content">
-        <img
-          class="hero-logo"
-          src="assets/marra-logo.png"
-          alt="MARRA — logo vermelha metálica"
-          fetchpriority="high"
-        >
-
+        <img class="hero-logo" src="assets/marra-logo.png" alt="MARRA — logo vermelha metálica" fetchpriority="high">
         <div class="hero-count">
           <div class="section-kicker">A CONTAGEM COMEÇOU</div>
           <h1>O TEMPO ESTÁ <span>PASSANDO.</span></h1>
@@ -39,19 +62,11 @@
           </div>
           <p class="count-note" id="count-note">15 DE JANEIRO DE 2027 · ÀS 22H</p>
         </div>
-
-        <div class="hero-event-info">
-          <span>2ª EDIÇÃO</span>
-          <span>15 JAN 2027</span>
-          <span>22H ÀS 04H</span>
-          <span>HYTTI PUB · FORTALEZA — CE</span>
-        </div>
-
+        <div class="hero-event-info"><span>2ª EDIÇÃO</span><span>15 JAN 2027</span><span>22H ÀS 04H</span><span>HYTTI PUB · FORTALEZA — CE</span></div>
         <a class="primary-btn hero-cta" href="#ingressos">QUERO MEU INGRESSO <span>↗</span></a>
       </div>
       <a class="scroll-cue" href="#sobre">DESLIZE PARA DESCOBRIR <span>↓</span></a>
     </section>
-
     <section class="event-section section-wrap" id="sobre">
       <div class="section-kicker">MARQUE NA AGENDA</div>
       <h2>UMA EXPERIÊNCIA <span>INESQUECÍVEL.</span></h2>
@@ -63,86 +78,51 @@
       </div>
       <a class="outline-btn maps-btn" href="https://maps.google.com/maps/place//data=!4m2!3m1!1s0x7c7471eb46ee0f5:0x3d96b1d0d1acbbba?entry=s&amp;sa=X&amp;ved=2ahUKEwik7LnqzPeXAxWRlJUCHaLPM-kQ4kB6BAgdEAA&amp;hl=pt" target="_blank" rel="noopener noreferrer">COMO CHEGAR <span>↗</span></a>
     </section>
-
-    <section class="rules-band">
-      <div class="rules-inner">
-        <div><span class="section-kicker">ANTES DE GARANTIR</span><h2>ATENÇÃO ÀS <span>REGRAS.</span></h2></div>
-        <div class="rule"><strong>16+</strong><p>Entrada permitida a partir de 16 anos.</p></div>
-        <div class="rule"><strong>18+</strong><p>Bebidas alcoólicas permitidas somente para maiores de 18 anos.</p></div>
-      </div>
-    </section>
-
+    <section class="rules-band"><div class="rules-inner"><div><span class="section-kicker">ANTES DE GARANTIR</span><h2>ATENÇÃO ÀS <span>REGRAS.</span></h2></div><div class="rule"><strong>16+</strong><p>Entrada permitida a partir de 16 anos.</p></div><div class="rule"><strong>18+</strong><p>Bebidas alcoólicas permitidas somente para maiores de 18 anos.</p></div></div></section>
     <section class="tickets-section section-wrap" id="ingressos">
       <div class="section-kicker">SEGUNDO LOTE · VAGAS LIMITADAS</div>
       <h2>ESCOLHA SEU <span>INGRESSO.</span></h2>
       <p class="section-intro">Garanta sua entrada para a MARRA 2ª EDIÇÃO.</p>
-
       <div class="purchase-layout">
         <div class="ticket-options">
-          <div class="ticket-row">
-            <div><span class="ticket-type">MASCULINO</span><strong>R$ 70,00</strong><small>SEGUNDO LOTE</small></div>
-            <div class="quantity"><button type="button" class="qty-btn" data-target="male" data-step="-1" aria-label="Diminuir ingressos masculinos">−</button><output id="male-count">0</output><button type="button" class="qty-btn" data-target="male" data-step="1" aria-label="Aumentar ingressos masculinos">+</button></div>
-          </div>
-          <div class="ticket-row">
-            <div><span class="ticket-type">FEMININO</span><strong>R$ 60,00</strong><small>SEGUNDO LOTE</small></div>
-            <div class="quantity"><button type="button" class="qty-btn" data-target="female" data-step="-1" aria-label="Diminuir ingressos femininos">−</button><output id="female-count">0</output><button type="button" class="qty-btn" data-target="female" data-step="1" aria-label="Aumentar ingressos femininos">+</button></div>
-          </div>
-          <div class="buyer-fields">
-            <label for="buyer-name">NOME COMPLETO</label>
-            <input id="buyer-name" type="text" placeholder="Digite seu nome completo" autocomplete="name" maxlength="100">
-            <label for="buyer-age">IDADE</label>
-            <input id="buyer-age" type="number" min="16" max="99" placeholder="Sua idade" inputmode="numeric">
-          </div>
+          <div class="ticket-row"><div><span class="ticket-type">MASCULINO</span><strong>R$ 70,00</strong><small>SEGUNDO LOTE</small></div><div class="quantity"><button type="button" class="qty-btn" data-target="male" data-step="-1" aria-label="Diminuir ingressos masculinos">−</button><output id="male-count">0</output><button type="button" class="qty-btn" data-target="male" data-step="1" aria-label="Aumentar ingressos masculinos">+</button></div></div>
+          <div class="ticket-row"><div><span class="ticket-type">FEMININO</span><strong>R$ 60,00</strong><small>SEGUNDO LOTE</small></div><div class="quantity"><button type="button" class="qty-btn" data-target="female" data-step="-1" aria-label="Diminuir ingressos femininos">−</button><output id="female-count">0</output><button type="button" class="qty-btn" data-target="female" data-step="1" aria-label="Aumentar ingressos femininos">+</button></div></div>
+          <div class="buyer-fields"><label for="buyer-name">NOME COMPLETO</label><input id="buyer-name" type="text" placeholder="Digite seu nome completo" autocomplete="name" maxlength="100"><label for="buyer-age">IDADE</label><input id="buyer-age" type="number" min="16" max="99" placeholder="Sua idade" inputmode="numeric"></div>
         </div>
-
-        <aside class="order-card">
-          <span class="order-label">RESUMO DO PEDIDO</span>
-          <div class="summary-line"><span>Ingressos</span><strong id="total-tickets">0</strong></div>
-          <div class="summary-line"><span>Masculino</span><strong id="male-summary">0</strong></div>
-          <div class="summary-line"><span>Feminino</span><strong id="female-summary">0</strong></div>
-          <div class="total-line"><span>TOTAL A PAGAR</span><strong id="total-price">R$ 0,00</strong></div>
-          <p class="order-hint">O valor é atualizado automaticamente conforme a quantidade escolhida.</p>
-        </aside>
+        <aside class="order-card"><span class="order-label">RESUMO DO PEDIDO</span><div class="summary-line"><span>Ingressos</span><strong id="total-tickets">0</strong></div><div class="summary-line"><span>Masculino</span><strong id="male-summary">0</strong></div><div class="summary-line"><span>Feminino</span><strong id="female-summary">0</strong></div><div class="total-line"><span>TOTAL A PAGAR</span><strong id="total-price">R$ 0,00</strong></div><p class="order-hint">O valor é atualizado automaticamente conforme a quantidade escolhida.</p></aside>
       </div>
+      <div class="pix-panel"><div class="pix-heading"><span class="pix-symbol">PIX</span><div><span class="section-kicker">PAGAMENTO</span><h3>FAÇA SEU <span>PIX.</span></h3></div></div><p>Copie a chave Pix abaixo e pague exatamente o valor total do seu pedido.</p><div class="pix-key"><span id="pix-key">85986882730</span><button type="button" id="copy-pix" class="copy-btn">COPIAR CHAVE <span>▣</span></button></div><div class="pay-total"><span>VALOR DO SEU PIX</span><strong id="pix-total">R$ 0,00</strong></div><p class="proof-note">Após o pagamento, guarde o comprovante. Na próxima etapa, envie-o pelo WhatsApp para conferência.</p><button type="button" id="confirm-whatsapp" class="primary-btn confirm-btn">CONFIRMAR COMPRA PELO WHATSAPP <span>↗</span></button><p class="manual-note">A confirmação do ingresso é manual e acontece somente após a verificação do comprovante pelo responsável.</p><p class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></p></div>
+    </section>
 
-      <div class="pix-panel">
-        <div class="pix-heading"><span class="pix-symbol">PIX</span><div><span class="section-kicker">PAGAMENTO</span><h3>FAÇA SEU <span>PIX.</span></h3></div></div>
-        <p>Copie a chave Pix abaixo e pague exatamente o valor total do seu pedido.</p>
-        <div class="pix-key"><span id="pix-key">85986882730</span><button type="button" id="copy-pix" class="copy-btn">COPIAR CHAVE <span>▣</span></button></div>
-        <div class="pay-total"><span>VALOR DO SEU PIX</span><strong id="pix-total">R$ 0,00</strong></div>
-        <p class="proof-note">Após o pagamento, guarde o comprovante. Na próxima etapa, envie-o pelo WhatsApp para conferência.</p>
-        <button type="button" id="confirm-whatsapp" class="primary-btn confirm-btn">CONFIRMAR COMPRA PELO WHATSAPP <span>↗</span></button>
-        <p class="manual-note">A confirmação do ingresso é manual e acontece somente após a verificação do comprovante pelo responsável.</p>
-        <p class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></p>
+    <!-- NOVA SEÇÃO: LOUNGES -->
+    <section class="lounges-section section-wrap" id="lounges">
+      <div class="section-kicker">EXPERIÊNCIA EXCLUSIVA</div>
+      <h2>ESCOLHA SEU <span>LOUNGE.</span></h2>
+      <p class="lounge-intro">Garanta um espaço exclusivo para seu grupo na MARRA. São apenas 3 lounges disponíveis, com capacidade para até 10 pessoas cada.</p>
+      <div class="lounge-layout">
+        <div class="lounge-choices">
+          <span class="lounge-field-title">1. SELECIONE O LOUNGE</span>
+          <div class="lounge-numbers">
+            <div class="lounge-option"><input type="radio" name="lounge-number" id="lounge-01" value="Lounge 01"><label for="lounge-01">LOUNGE 01</label></div>
+            <div class="lounge-option"><input type="radio" name="lounge-number" id="lounge-02" value="Lounge 02"><label for="lounge-02">LOUNGE 02</label></div>
+            <div class="lounge-option"><input type="radio" name="lounge-number" id="lounge-03" value="Lounge 03"><label for="lounge-03">LOUNGE 03</label></div>
+          </div>
+          <span class="lounge-field-title">2. ESCOLHA UMA OPÇÃO DE BEBIDA</span>
+          <div class="drink-options">
+            <div class="drink-option"><input type="radio" name="lounge-drink" id="drink-heineken" value="20 Heinekens"><label for="drink-heineken">20 HEINEKENS</label></div>
+            <div class="drink-option"><input type="radio" name="lounge-drink" id="drink-beats" value="20 Beats"><label for="drink-beats">20 BEATS</label></div>
+            <div class="drink-option"><input type="radio" name="lounge-drink" id="drink-ice" value="20 Ices"><label for="drink-ice">20 ICES</label></div>
+          </div>
+          <div class="lounge-includes"><strong>INCLUSO EM TODOS OS LOUNGES</strong><br>• 20 bebidas da opção escolhida (sem misturar)<br>• 2 garrafas de Absolut<br>• Energéticos<br>• Capacidade para até 10 pessoas</div>
+        </div>
+        <aside class="lounge-summary"><span class="order-label">RESUMO DO LOUNGE</span><div class="lounge-summary-line"><span>Espaço</span><strong id="lounge-summary-number">Não selecionado</strong></div><div class="lounge-summary-line"><span>Bebidas</span><strong id="lounge-summary-drink">Não selecionadas</strong></div><div class="lounge-summary-line"><span>Capacidade</span><strong>Até 10 pessoas</strong></div><strong class="lounge-price">R$ 1.400,00</strong><button type="button" class="primary-btn lounge-reserve" id="reserve-lounge">SOLICITAR RESERVA <span>↗</span></button><p class="lounge-note">Sua solicitação será enviada pelo WhatsApp. A reserva só será confirmada pela organização após o alinhamento e a confirmação do pagamento via Pix.</p></aside>
       </div>
     </section>
 
-    <section class="community-section section-wrap" id="grupos">
-      <div class="section-kicker">FAÇA PARTE DA MARRA</div>
-      <h2>ENTRE NO NOSSO <span>GRUPO.</span></h2>
-      <p class="section-intro">Acompanhe os avisos e novidades da MARRA pelos nossos grupos oficiais no WhatsApp.</p>
-      <div class="group-grid">
-        <a class="group-card" href="https://chat.whatsapp.com/JTed47JR4CM8shCFdxdySU?s=cl&amp;p=i&amp;mlu=4&amp;ilr=4&amp;iam=2" target="_blank" rel="noopener noreferrer"><span class="group-number">GRUPO 01</span><strong>ENTRAR NO GRUPO 1</strong><span class="group-arrow">↗</span></a>
-        <a class="group-card" href="https://chat.whatsapp.com/Hrf3oeItKEwAjxUOllsglz?s=cl&amp;p=i&amp;mlu=4&amp;ilr=4&amp;iam=2" target="_blank" rel="noopener noreferrer"><span class="group-number">GRUPO 02</span><strong>ENTRAR NO GRUPO 2</strong><span class="group-arrow">↗</span></a>
-      </div>
-      <div class="contact-card">
-        <div><span class="section-kicker">DÚVIDAS E INGRESSOS</span><h3>FALE COM A <span>ORGANIZAÇÃO.</span></h3><p>Se tiver alguma dúvida ou precisar de ajuda para comprar seu ingresso, fale com a gente pelo WhatsApp.</p></div>
-        <a class="primary-btn contact-btn" href="https://wa.me/5585986882730" target="_blank" rel="noopener noreferrer">CHAMAR NO WHATSAPP <span>↗</span></a>
-        <strong class="contact-number">(85) 98688-2730</strong>
-      </div>
-    </section>
-
-    <section class="refund-section">
-      <div class="refund-inner"><span class="refund-mark">!</span><div><span class="section-kicker">IMPORTANTE</span><h2>ATENÇÃO À POLÍTICA DE <span>REEMBOLSO.</span></h2><p>Não trabalhamos com reembolsos. Antes de realizar o pagamento, confira atentamente a data, o local, as regras e as informações do evento.</p></div></div>
-    </section>
+    <section class="community-section section-wrap" id="grupos"><div class="section-kicker">FAÇA PARTE DA MARRA</div><h2>ENTRE NO NOSSO <span>GRUPO.</span></h2><p class="section-intro">Acompanhe os avisos e novidades da MARRA pelos nossos grupos oficiais no WhatsApp.</p><div class="group-grid"><a class="group-card" href="https://chat.whatsapp.com/JTed47JR4CM8shCFdxdySU?s=cl&amp;p=i&amp;mlu=4&amp;ilr=4&amp;iam=2" target="_blank" rel="noopener noreferrer"><span class="group-number">GRUPO 01</span><strong>ENTRAR NO GRUPO 1</strong><span class="group-arrow">↗</span></a><a class="group-card" href="https://chat.whatsapp.com/Hrf3oeItKEwAjxUOllsglz?s=cl&amp;p=i&amp;mlu=4&amp;ilr=4&amp;iam=2" target="_blank" rel="noopener noreferrer"><span class="group-number">GRUPO 02</span><strong>ENTRAR NO GRUPO 2</strong><span class="group-arrow">↗</span></a></div><div class="contact-card"><div><span class="section-kicker">DÚVIDAS E INGRESSOS</span><h3>FALE COM A <span>ORGANIZAÇÃO.</span></h3><p>Se tiver alguma dúvida ou precisar de ajuda para comprar seu ingresso, fale com a gente pelo WhatsApp.</p></div><a class="primary-btn contact-btn" href="https://wa.me/5585986882730" target="_blank" rel="noopener noreferrer">CHAMAR NO WHATSAPP <span>↗</span></a><strong class="contact-number">(85) 98688-2730</strong></div></section>
+    <section class="refund-section"><div class="refund-inner"><span class="refund-mark">!</span><div><span class="section-kicker">IMPORTANTE</span><h2>ATENÇÃO À POLÍTICA DE <span>REEMBOLSO.</span></h2><p>Não trabalhamos com reembolsos. Antes de realizar o pagamento, confira atentamente a data, o local, as regras e as informações do evento.</p></div></div></section>
   </main>
-
-  <footer class="footer">
-    <img src="assets/marra-logo.png" alt="MARRA" class="footer-logo">
-    <p>MARRA — 2ª EDIÇÃO</p>
-    <span>15.01.2027 · HYTTI PUB · FORTALEZA — CE</span>
-    <small>© 2027 MARRA. TODOS OS DIREITOS RESERVADOS.</small>
-  </footer>
+  <footer class="footer"><img src="assets/marra-logo.png" alt="MARRA" class="footer-logo"><p>MARRA — 2ª EDIÇÃO</p><span>15.01.2027 · HYTTI PUB · FORTALEZA — CE</span><small>© 2027 MARRA. TODOS OS DIREITOS RESERVADOS.</small></footer>
   <script src="script.js"></script>
 </body>
 </html>
